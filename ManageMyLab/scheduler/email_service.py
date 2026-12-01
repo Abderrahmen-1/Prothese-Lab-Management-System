@@ -7,7 +7,7 @@ Gmail = app.config['MAIL_USERNAME']
 def send_deadline_emails(user_email, deadline_diff, deadline, mail, patient_number, patient_firstname, patient_lastname,
                          type=None, dentistName=None, prothesist=None, ProFinished=None):
     msg = Message(
-        subject="ManageMyLab - Rappel de date limite",
+        subject="GereMonLab - Rappel de date limite",
         sender=Gmail,
         recipients=[user_email]
     )
@@ -32,7 +32,7 @@ def send_deadline_emails(user_email, deadline_diff, deadline, mail, patient_numb
             Nous vous invitons à vérifier le dossier et à vous assurer que le travail nécessaire sera terminé dans les délais prévus.
 
             Cordialement,
-            ManageMyLab
+            GereMonLab
             """
 
         elif deadline_diff == 1:
@@ -47,7 +47,7 @@ def send_deadline_emails(user_email, deadline_diff, deadline, mail, patient_numb
             Veuillez vérifier le dossier et vous assurer que le travail nécessaire sera terminé à temps.
 
             Cordialement,
-            ManageMyLab
+            GereMonLab
             """
 
         elif deadline_diff == 0:
@@ -61,7 +61,7 @@ def send_deadline_emails(user_email, deadline_diff, deadline, mail, patient_numb
             Nous vous recommandons de vérifier le dossier et de prendre les mesures nécessaires afin de finaliser le travail dans les meilleurs délais.
 
             Cordialement,
-            ManageMyLab
+            GereMonLab
             """
 
     elif type == "dentist":
@@ -78,7 +78,7 @@ def send_deadline_emails(user_email, deadline_diff, deadline, mail, patient_numb
             Nous vous invitons à vérifier le dossier et à vous assurer que le travail nécessaire sera terminé dans les délais prévus.
 
             Cordialement,
-            ManageMyLab
+            GereMonLab
             """
 
         elif deadline_diff == 1:
@@ -94,7 +94,7 @@ def send_deadline_emails(user_email, deadline_diff, deadline, mail, patient_numb
             Veuillez vérifier le dossier et vous assurer que le travail nécessaire sera terminé à temps.
 
             Cordialement,
-            ManageMyLab
+            GereMonLab
             """
 
         elif deadline_diff == 0:
@@ -109,7 +109,7 @@ def send_deadline_emails(user_email, deadline_diff, deadline, mail, patient_numb
             Nous vous recommandons de vérifier le dossier et de prendre les mesures nécessaires afin de finaliser le travail dans les meilleurs délais.
 
             Cordialement,
-            ManageMyLab
+            GereMonLab
             """
 
     if msg.body:
@@ -160,10 +160,10 @@ def send_quantity_email(user_email, mail, sel3a_name, quantity, max_quantity, un
                 Ce produit n'est actuellement plus disponible en stock.
                 Nous vous invitons à vérifier votre inventaire et à procéder à son réapprovisionnement afin d'éviter toute interruption de votre activité.
 
-                Cette notification a été générée automatiquement par ManageMyLab.
+                Cette notification a été générée automatiquement par GereMonLab.
 
                 Cordialement,
-                ManageMyLab
+                GereMonLab
                 Gestion des stocks — Laboratoire de prothèse
                 """
 
@@ -177,7 +177,7 @@ def send_quantity_email(user_email, mail, sel3a_name, quantity, max_quantity, un
         msg.body = f"""
                     Bonjour,
 
-                    Ceci est une notification automatique de votre système de gestion ManageMyLab.
+                    Ceci est une notification automatique de votre système de gestion GereMonLab.
 
                     Le produit suivant a atteint un niveau de stock faible et pourrait nécessiter un réapprovisionnement :
 
@@ -187,10 +187,10 @@ def send_quantity_email(user_email, mail, sel3a_name, quantity, max_quantity, un
 
                     Nous vous recommandons de vérifier votre stock et de prévoir un réapprovisionnement si nécessaire afin d'éviter toute rupture.
 
-                    Cette notification a été générée automatiquement par ManageMyLab.
+                    Cette notification a été générée automatiquement parGereMonLab.
 
                     Cordialement,
-                    ManageMyLab
+                    GereMonLab
                     Gestion des stocks — Laboratoire de prothèse
                     """
 
@@ -223,7 +223,7 @@ def send_prothesists_email(user_email, mail, user_name, service_name, prothesist
                     Nous vous invitons à vérifier l'avancement de ce travail afin de vous assurer qu'il sera finalisé dans les délais prévus.
 
                     Cordialement,
-                    **ManageMyLab**
+                    **GereMonLab**
                     Système de gestion de laboratoire prothétique
                     """
 
@@ -242,7 +242,7 @@ def send_prothesists_email(user_email, mail, user_name, service_name, prothesist
                     Nous vous recommandons de vérifier l'avancement du travail et de vous assurer qu'il pourra être finalisé dans le délai prévu.
 
                     Cordialement,
-                    **ManageMyLab**
+                    **GereMonLab**
                     Système de gestion de laboratoire prothétique """
 
     if remain == 0:
@@ -260,7 +260,7 @@ def send_prothesists_email(user_email, mail, user_name, service_name, prothesist
                     Nous vous invitons à vérifier immédiatement l'état de ce travail et à prendre les mesures nécessaires afin de respecter le délai prévu.
 
                     Cordialement,
-                    **ManageMyLab**
+                    **GereMonLab**
                     Système de gestion de laboratoire prothétique
                     """
 
@@ -270,7 +270,7 @@ def send_prothesists_email(user_email, mail, user_name, service_name, prothesist
 
 def send_abonnement_email(mail, user_mail, user_name):
     msg = Message(
-        subject='Votre abonnement ManageMyLab expire dans 4 jours',
+        subject='Votre abonnement GereMonLab expire dans 4 jours',
         sender=Gmail,
         recipients=[user_mail]
     )
@@ -278,15 +278,15 @@ def send_abonnement_email(mail, user_mail, user_name):
 
     msg.body = f"""
                 Bonjour {user_name},  
-                Nous souhaitons vous informer que votre abonnement ManageMyLab arrivera à expiration dans 4 jours, soit le {expiration_date}.
-                Afin de continuer à utiliser ManageMyLab et de conserver l’accès à vos fonctionnalités sans interruption, nous vous invitons à renouveler votre abonnement avant cette date.
+                Nous souhaitons vous informer que votre abonnement GereMonLab arrivera à expiration dans 4 jours, soit le {expiration_date}.
+                Afin de continuer à utiliser GereMonLab et de conserver l’accès à vos fonctionnalités sans interruption, nous vous invitons à renouveler votre abonnement avant cette date.
                 Date d’expiration : {expiration_date}
                 Jours restants : 4 jours
-                Vous pouvez effectuer le renouvellement directement depuis votre espace ManageMyLab.
+                Vous pouvez effectuer le renouvellement directement depuis votre espace GereMonLab.
                 Renouveler mon abonnement
-                Nous vous remercions pour votre confiance et pour votre utilisation de ManageMyLab.
+                Nous vous remercions pour votre confiance et pour votre utilisation de GereMonLab.
                 Cordialement,
-                L’équipe ManageMyLab
+                L’équipe GereMonLab
                 Solution de gestion pour laboratoires de prothèse dentaire
                 """
 
